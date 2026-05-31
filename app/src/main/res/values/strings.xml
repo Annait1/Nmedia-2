@@ -31,10 +31,34 @@
     <string name="logout">Logout</string>
     <string name="login">Login</string>
     <string name="password">Password</string>
-    <string name="sign_in_button">Войти</string>
-    <string name="auth_error">Неверный логин или пароль</string>
+    <string name="sign_in_button">Sign in</string>
+    <string name="auth_error">Invalid login or password</string>
     <string name="ad_description">ad</string>
+    <string name="posts">Posts</string>
+    <string name="events">Events</string>
+    <string name="users">Users</string>
 
+    <string name="event_date_format">Event date: %s</string>
+    <string name="event_type_format">Type: %s</string>
+
+    <string name="user_avatar">User avatar</string>
+    <string name="name">Name</string>
+    <string name="empty_jobs">No jobs specified</string>
+    <string name="add_job">Add job</string>
+
+    <string name="event_content">Event content</string>
+    <string name="online">Online</string>
+    <string name="offline">Offline</string>
+    <string name="event_date">Event date</string>
+
+    <string name="add_event">Add event</string>
+
+    <string name="events_load_error">Failed to load events</string>
+    <string name="event_like_error">Failed to update like</string>
+    <string name="event_participate_error">Failed to update participation</string>
+    <string name="event_remove_error">Failed to delete event</string>
+    <string name="signup_user_exists">A user with this login already exists</string>
+    <string name="users_load_error">Failed to load users</string>
 
     <plurals name="new_posts">
         <item quantity="one">Show %d new post</item>

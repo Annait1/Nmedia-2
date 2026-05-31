@@ -12,6 +12,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.os.bundleOf
 import androidx.core.view.MenuProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -27,6 +28,8 @@ import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
 import ru.netology.nmedia.auth.AppAuth
 import javax.inject.Inject
+import androidx.navigation.ui.setupWithNavController
+
 
 
 @AndroidEntryPoint
@@ -50,6 +53,10 @@ class AppActivity : AppCompatActivity() {
 
         val binding = ActivityAppBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        val navController = findNavController(R.id.nav_host_fragment)
+        binding.bottomNavigation.setupWithNavController(navController)
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
@@ -99,19 +106,34 @@ class AppActivity : AppCompatActivity() {
                 when (menuItem.itemId) {
                     R.id.signin -> {
                         findNavController(R.id.nav_host_fragment)
-                            .navigate(R.id.action_feedFragment_to_fragmentSignIn)
+                            .navigate(R.id.fragmentSignIn)
                         true
                     }
 
                     R.id.signup -> {
-                        // TODO: just hardcode it, implementation must be in homework
-                       appAuth.setAuth(5, "x-token")
+                        findNavController(R.id.nav_host_fragment)
+                            .navigate(R.id.fragmentSignUp)
                         true
                     }
 
                     R.id.logout -> {
                         // TODO: just hardcode it, implementation must be in homework
                        appAuth.removeAuth()
+                        true
+                    }
+
+                    R.id.profile -> {
+                        val auth = appAuth.authStateFlow.value
+                        findNavController(R.id.nav_host_fragment)
+                            .navigate(
+                                R.id.userProfileFragment,
+                                bundleOf(
+                                    "id" to auth.id,
+                                    "login" to "me",
+                                    "name" to "My profile",
+                                    "avatar" to null
+                            )
+                            )
                         true
                     }
 
@@ -144,7 +166,8 @@ class AppActivity : AppCompatActivity() {
                 getErrorDialog(this@AppActivity, code, 9000)?.show()
                 return
             }
-            Toast.makeText(this@AppActivity, R.string.google_play_unavailable, Toast.LENGTH_LONG)
+            Toast.makeText(this@AppActivity, R.string.google_play_unavailable,
+                Toast.LENGTH_LONG)
                 .show()
         }
 

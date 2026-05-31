@@ -1,23 +1,25 @@
 package ru.netology.nmedia.adapter
 
+import android.util.Log
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import android.widget.PopupMenu
+import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import ru.netology.nmedia.BuildConfig
 import ru.netology.nmedia.R
 import ru.netology.nmedia.databinding.CardPostBinding
-import ru.netology.nmedia.dto.Post
-import android.view.View
-import androidx.paging.PagingDataAdapter
-import ru.netology.nmedia.BuildConfig
-import ru.netology.nmedia.databinding.CardAdBinding
-import ru.netology.nmedia.dto.Ad
 import ru.netology.nmedia.dto.AttachmentType
 import ru.netology.nmedia.dto.FeedItem
-import ru.netology.nmedia.util.formatRelativeTime
+import ru.netology.nmedia.dto.Post
+import ru.netology.nmedia.util.DateFormatter
+
+private fun String.toImageUrl(): String =
+    if (startsWith("http")) this
+    else "${BuildConfig.BASE_URL.removeSuffix("/api/")}/media/$this"
 
 interface OnInteractionListener {
     fun onLike(post: Post) {}
@@ -30,53 +32,21 @@ interface OnInteractionListener {
 class PostsAdapter(
     private val onInteractionListener: OnInteractionListener,
 ) : PagingDataAdapter<FeedItem, RecyclerView.ViewHolder>(PostDiffCallback()) {
-    override fun getItemViewType(position: Int): Int =
-        when (getItem(position)) {
-            is Ad -> R.layout.card_ad
-            is Post -> R.layout.card_post
-            null -> error("unknown item type")
-        }
 
+    override fun getItemViewType(position: Int): Int = R.layout.card_post
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder =
-        when (viewType) {
-            R.layout.card_post -> {
-                val binding =
-                    CardPostBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-                PostViewHolder(binding, onInteractionListener)
-            }
-
-            R.layout.card_ad -> {
-                val binding =
-                    CardAdBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-                AdViewHolder(binding)
-            }
-
-            else -> error("unknown item type")
-        }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
+        val binding = CardPostBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
+        return PostViewHolder(binding, onInteractionListener)
+    }
 
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
-        when (val item = getItem(position)) {
-            is Ad -> (holder as? AdViewHolder)?.bind(item)
-            is Post -> (holder as? PostViewHolder)?.bind(item)
-            null -> error("unknown item type")
-        }
-    }
-}
-
-
-
-class AdViewHolder(
-    private val binding: CardAdBinding,
-
-    ) : RecyclerView.ViewHolder(binding.root) {
-    fun bind(ad: Ad) {
-        Glide.with(binding.image)
-            .load("${BuildConfig.BASE_URL}/media/${ad.image}")
-            .placeholder(R.drawable.ic_loading)
-            .error(R.drawable.ic_error)
-            .timeout(10_000)
-            .into(binding.image)
+        val post = getItem(position) as? Post ?: return
+        (holder as PostViewHolder).bind(post)
     }
 }
 
@@ -87,28 +57,51 @@ class PostViewHolder(
 
     fun bind(post: Post) {
         binding.apply {
+
+
+            Log.d("AVATAR_URL", "author=${post.author}, avatar=${post.authorAvatar}")
+
+
+
+
+
             author.text = post.author
-            published.text = formatRelativeTime(post.published)
+            published.text = DateFormatter.format(post.published)
             content.text = post.content
             like.isChecked = post.likedByMe
-            like.text = "${post.likes}"
+            like.text = "${post.likeOwnerIds.size}"
 
-            val url = "http://10.0.2.2:9999/avatars/${post.authorAvatar}"
+            if (post.authorAvatar != null) {
 
-            Glide.with(avatar)
-                .load(url)
-                .placeholder(R.drawable.ic_loading)
-                .error(R.drawable.ic_error)
-                .timeout(10_000)
-                .circleCrop()
-                .into(avatar)
+
+                Log.d("AVATAR_URL", post.authorAvatar.toImageUrl())
+
+
+
+                Glide.with(avatar)
+                    .load(post.authorAvatar.toImageUrl())
+                    .placeholder(R.drawable.ic_person_24)
+                    .error(R.drawable.ic_person_24)
+                    .timeout(10_000)
+                    .circleCrop()
+                    .into(avatar)
+            } else {
+                avatar.setImageResource(R.drawable.ic_person_24)
+            }
+
+
+            Log.d("POST_DEBUG", "attachment = ${post.attachment}")
+
 
 
             if (post.attachment != null && post.attachment.type == AttachmentType.IMAGE) {
-
                 attachmentImage.visibility = View.VISIBLE
 
-                val url = "http://10.0.2.2:9999/media/${post.attachment.url}"
+                val url = post.attachment.url.toImageUrl()
+
+
+                Log.d("IMAGE_URL", url)
+
 
                 Glide.with(attachmentImage)
                     .load(url)
@@ -117,13 +110,9 @@ class PostViewHolder(
                     .timeout(10_000)
                     .into(attachmentImage)
 
-
-
                 attachmentImage.setOnClickListener {
                     onInteractionListener.onImage(post)
                 }
-
-
             } else {
                 attachmentImage.visibility = View.GONE
                 Glide.with(attachmentImage).clear(attachmentImage)
@@ -160,17 +149,12 @@ class PostViewHolder(
             share.setOnClickListener {
                 onInteractionListener.onShare(post)
             }
-
-
         }
     }
 }
 
 class PostDiffCallback : DiffUtil.ItemCallback<FeedItem>() {
     override fun areItemsTheSame(oldItem: FeedItem, newItem: FeedItem): Boolean {
-        if (oldItem::class.java != newItem::class.java) {
-            return false
-        }
         return oldItem.id == newItem.id
     }
 
@@ -178,4 +162,3 @@ class PostDiffCallback : DiffUtil.ItemCallback<FeedItem>() {
         return oldItem == newItem
     }
 }
-

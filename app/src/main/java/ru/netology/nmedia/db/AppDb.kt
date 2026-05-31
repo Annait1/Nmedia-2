@@ -7,7 +7,7 @@ import ru.netology.nmedia.dao.PostRemoteKeyDao
 import ru.netology.nmedia.entity.PostEntity
 import ru.netology.nmedia.entity.PostRemoteKeyEntity
 
-@Database(entities = [PostEntity::class, PostRemoteKeyEntity::class], version = 3)
+@Database(entities = [PostEntity::class, PostRemoteKeyEntity::class], version = 4,    exportSchema = false)
 abstract class AppDb : RoomDatabase() {
     abstract fun postDao(): PostDao
     abstract fun postRemoteKeyDao(): PostRemoteKeyDao

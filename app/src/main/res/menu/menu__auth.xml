@@ -16,5 +16,10 @@
             android:id="@+id/logout"
             android:title="@string/logout"
             app:showAsAction="never" />
+
+        <item
+            android:id="@+id/profile"
+            android:title="Profile"
+            app:showAsAction="never" />
     </group>
 </menu>

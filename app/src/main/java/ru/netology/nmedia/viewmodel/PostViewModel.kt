@@ -32,16 +32,15 @@ import ru.netology.nmedia.error.UnknownError
 
 private val empty = Post(
     id = 0L,
-    content = "",
+    authorId = 0L,
     author = "",
+    content = "",
+    published = "",
     likedByMe = false,
-    likes = 0,
-    published = 0L,
+    likeOwnerIds = emptySet(),
     attachment = null,
     authorAvatar = "",
-    authorId = 0,
-
-    )
+)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel

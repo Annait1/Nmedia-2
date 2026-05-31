@@ -2,15 +2,14 @@ package ru.netology.nmedia.viewmodel
 import androidx.lifecycle.*
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
-import ru.netology.nmedia.api.UsersApi
-
+import ru.netology.nmedia.api.UserApiService
 import ru.netology.nmedia.auth.AppAuth
 import ru.netology.nmedia.dto.Token
 import javax.inject.Inject
 
 @HiltViewModel
 class SignInViewModel @Inject constructor(
-    private val usersApi: UsersApi,
+    private val usersApi: UserApiService,
     private val appAuth: AppAuth,
 ): ViewModel() {
 

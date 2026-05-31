@@ -17,7 +17,7 @@ import retrofit2.http.Query
 import ru.netology.nmedia.BuildConfig
 import ru.netology.nmedia.dto.Media
 import ru.netology.nmedia.dto.Post
-import ru.netology.nmedia.dto.PushToken
+import ru.netology.nmedia.dto.PostRequest
 import ru.netology.nmedia.dto.Token
 
 
@@ -39,12 +39,6 @@ interface PostApiService {
         @Query("count") count: Int
     ): Response<List<Post>>
 
-
-
-
-    @POST("posts")
-    suspend fun save(@Body post: Post): Response<Post>
-
     @DELETE("posts/{id}")
     suspend fun removeById(@Path("id") id: Long): Response<Unit>
 
@@ -61,22 +55,10 @@ interface PostApiService {
     @POST("media")
     suspend fun upload(@Part file: MultipartBody.Part): Media
 
-    @POST("users/push-tokens")
-    suspend fun sendPushToken (@Body pushToken: PushToken): Response<Unit>
-
-
-
+    @POST("posts")
+    suspend fun save(@Body post: PostRequest): Response<Post>
 }
 
-interface UsersApi {
-
-    @FormUrlEncoded
-    @POST("api/users/authentication")
-    suspend fun authenticate(
-        @Field("login") login: String,
-        @Field("pass") pass: String,
-    ): Token
-}
 
 
 

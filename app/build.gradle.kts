@@ -1,4 +1,5 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -8,7 +9,12 @@ plugins {
     alias(libs.plugins.hilt)
 
 }
+val apiProperties = Properties()
+val apiPropertiesFile = rootProject.file("apikey.properties")
 
+if (apiPropertiesFile.exists()) {
+    apiProperties.load(apiPropertiesFile.inputStream())
+}
 android {
     namespace = "ru.netology.nmedia"
     compileSdk = 36
@@ -31,15 +37,43 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = false
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
+
             manifestPlaceholders["usesCleartextTraffic"] = false
-            buildConfigField("String", "BASE_URL", "\"https://netology.ru\"")
+
+            buildConfigField(
+                "String",
+                "BASE_URL",
+                "\"${apiProperties["BASE_URL"]}\""
+            )
+
+            buildConfigField(
+                "String",
+                "API_KEY",
+                "\"${apiProperties["API_KEY"]}\""
+            )
         }
         debug {
             manifestPlaceholders["usesCleartextTraffic"] = true
-            buildConfigField("String", "BASE_URL", "\"http://10.0.2.2:9999\"")
+
+            buildConfigField(
+                "String",
+                "BASE_URL",
+                "\"${apiProperties["BASE_URL"]}\""
+            )
+
+            buildConfigField(
+                "String",
+                "API_KEY",
+                "\"${apiProperties["API_KEY"]}\""
+            )
         }
     }
+
     compileOptions {
         isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
@@ -70,7 +104,6 @@ dependencies {
     implementation(libs.play.services)
     implementation(libs.okhttp)
     coreLibraryDesugaring(libs.desugaring)
-   /* implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0-alpha01")*/
     implementation(libs.androidx.swiperefreshlayout)
     implementation(libs.glide)
     implementation(libs.retrofit)

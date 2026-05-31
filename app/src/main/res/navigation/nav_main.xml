@@ -49,4 +49,56 @@
         android:name="ru.netology.nmedia.activity.FragmentSignIn"
         android:label="@string/sign_in"
         tools:layout="@layout/fragment_sign_in" />
+
+    <fragment
+        android:id="@+id/fragmentSignUp"
+        android:name="ru.netology.nmedia.activity.FragmentSignUp"
+        android:label="Sign Up"
+        tools:layout="@layout/fragment_sign_up" />
+
+    <fragment
+        android:id="@+id/eventsFragment"
+        android:name="ru.netology.nmedia.activity.EventsFragment"
+        android:label="@string/events"
+        tools:layout="@layout/fragment_events">
+
+        <action
+            android:id="@+id/action_eventsFragment_to_newEventFragment"
+            app:destination="@id/newEventFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/usersFragment"
+        android:name="ru.netology.nmedia.activity.UsersFragment"
+        android:label="@string/users"
+        tools:layout="@layout/fragment_users">
+
+        <action
+            android:id="@+id/action_usersFragment_to_userProfileFragment"
+            app:destination="@id/userProfileFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/userProfileFragment"
+        android:name="ru.netology.nmedia.activity.UserProfileFragment"
+        android:label="@string/users"
+        tools:layout="@layout/fragment_user_profile" >
+    <action
+        android:id="@+id/action_userProfileFragment_to_newJobFragment"
+        app:destination="@id/newJobFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/newJobFragment"
+        android:name="ru.netology.nmedia.activity.NewJobFragment"
+        android:label="New job"
+        tools:layout="@layout/fragment_new_job" />
+    <fragment
+        android:id="@+id/newEventFragment"
+        android:name="ru.netology.nmedia.activity.NewEventFragment"
+        android:label="New Event"
+        tools:layout="@layout/fragment_new_event" />
+
+
 </navigation>

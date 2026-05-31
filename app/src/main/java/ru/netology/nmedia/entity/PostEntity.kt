@@ -13,9 +13,9 @@ data class PostEntity(
     val id: Long,
     val author: String,
     val content: String,
-    val published: Long,
+    val published: String,
     val likedByMe: Boolean,
-    val likes: Int = 0,
+    val likeOwnerIds: String = "",
     val authorAvatar: String? = "",
     val shown: Boolean = true,
     @Embedded
@@ -24,14 +24,19 @@ data class PostEntity(
 ) {
     fun toDto() = Post(
         id = id,
+        authorId = authorId,
         author = author,
         content = content,
         published = published,
         likedByMe = likedByMe,
-        likes = likes,
+        likeOwnerIds = likeOwnerIds
+            .split(",")
+            .filter { it.isNotBlank() }
+            .map { it.toLong() }
+            .toSet(),
         authorAvatar = authorAvatar,
         attachment = attachment,
-        authorId = authorId,
+        ownedByMe = false,
 
 
     )
@@ -44,7 +49,7 @@ data class PostEntity(
                 content = dto.content,
                 published = dto.published,
                 likedByMe = dto.likedByMe,
-                likes = dto.likes,
+                likeOwnerIds = dto.likeOwnerIds.joinToString(","),
                 authorAvatar = dto.authorAvatar,
                 shown = shown,
                 attachment = dto.attachment,

@@ -18,7 +18,7 @@ import javax.inject.Named
 class ApiModule {
 
     companion object {
-        private const val BASE_URL = "${BuildConfig.BASE_URL}/api/slow/"
+        private const val BASE_URL = BuildConfig.BASE_URL
         private const val BASE_AUTH_URL = BuildConfig.BASE_URL
     }
 
@@ -37,17 +37,20 @@ class ApiModule {
         appAuth: AppAuth
 
     ): OkHttpClient = OkHttpClient.Builder()
-        .addInterceptor(logging)
         .addInterceptor { chain ->
-            appAuth.authStateFlow.value.token?.let { token ->
-                val newRequest = chain.request().newBuilder()
-                    .addHeader("Authorization", token)
-                    .build()
-                return@addInterceptor chain.proceed(newRequest)
-            }
-            chain.proceed(chain.request())
+            val builder = chain.request()
+                .newBuilder()
+                .addHeader("Api-Key", BuildConfig.API_KEY)
 
+            val token = appAuth.authStateFlow.value.token
+
+            if (token != null) {
+                builder.addHeader("Authorization", token)
+            }
+
+            chain.proceed(builder.build())
         }
+        .addInterceptor(logging)
         .build()
 
     @Singleton
@@ -80,5 +83,27 @@ class ApiModule {
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
+
+
+    @Singleton
+    @Provides
+    fun provideEventApiService(
+        @Named("mainRetrofit")
+        retrofit: Retrofit
+    ): EventApiService = retrofit.create(EventApiService::class.java)
+
+    @Singleton
+    @Provides
+    fun provideUserApiService(
+        @Named("mainRetrofit")
+        retrofit: Retrofit
+    ): UserApiService = retrofit.create(UserApiService::class.java)
+
+    @Singleton
+    @Provides
+    fun provideJobApiService(
+        @Named("mainRetrofit") retrofit: Retrofit,
+    ): JobApiService =
+        retrofit.create(JobApiService::class.java)
 
 }

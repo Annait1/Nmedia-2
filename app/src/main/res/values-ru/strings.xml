@@ -35,7 +35,31 @@
     <string name="sign_in_button">Войти</string>
     <string name="auth_error">Неверный логин или пароль</string>
     <string name="ad_description">Реклама</string>
+    <string name="posts">Посты</string>
+    <string name="events">События</string>
+    <string name="users">Пользователи</string>
 
+    <string name="event_date_format">Дата события: %s</string>
+    <string name="event_type_format">Тип: %s</string>
+
+    <string name="user_avatar">Аватар полььзователя</string>
+    <string name="name">Имя</string>
+    <string name="empty_jobs">Работы не указаны</string>
+    <string name="add_job">Add job</string>
+
+    <string name="event_content">Содержание события</string>
+    <string name="online">Онлайн</string>
+    <string name="offline">Офлайн</string>
+    <string name="event_date">Дата события</string>
+
+    <string name="add_event">Добавить событие</string>
+
+    <string name="events_load_error">Не удалось загрузить события</string>
+    <string name="event_like_error">Не удалось изменить лайк</string>
+    <string name="event_participate_error">Не удалось изменить участие</string>
+    <string name="event_remove_error">Не удалось удалить событие</string>
+    <string name="signup_user_exists">Пользователь с таким логином уже зарегистрирован</string>
+    <string name="users_load_error">Не удалось загрузить пользователей</string>
 
     <plurals name="new_posts">
         <item quantity="one">Показать %d новый пост</item>

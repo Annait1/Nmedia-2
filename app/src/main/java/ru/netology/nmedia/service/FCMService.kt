@@ -62,7 +62,7 @@ class FCMService : FirebaseMessagingService() {
                         val like = gson.fromJson(push.content, Like::class.java)
                         handleLike(like)
                     }
-                    else -> appAuth.sendPushToken()
+                    else -> Unit
                 }
             }
 
@@ -71,7 +71,6 @@ class FCMService : FirebaseMessagingService() {
 
     override fun onNewToken(token: String) {
         Log.d("FCM", "onNewToken=$token")
-        appAuth.sendPushToken()
     }
 
     private fun handleLike(content: Like) {

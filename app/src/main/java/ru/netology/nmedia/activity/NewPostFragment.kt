@@ -48,6 +48,11 @@ class NewPostFragment : Fragment() {
 
         arguments?.textArg
             ?.let(binding.edit::setText)
+        viewModel.edited.value?.let { post ->
+            if (post.id != 0L) {
+                binding.edit.setText(post.content)
+            }
+        }
 
 
         val imagePickerLauncher =
