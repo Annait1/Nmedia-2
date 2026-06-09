@@ -14,6 +14,7 @@ import ru.netology.nmedia.viewmodel.SignUpViewModel
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.navigation.fragment.findNavController
+import ru.netology.nmedia.databinding.FragmentSignUpBinding
 import java.io.File
 
 @AndroidEntryPoint
@@ -24,14 +25,9 @@ class FragmentSignUp : Fragment(R.layout.fragment_sign_up) {
     private var photoFile: File? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val login = view.findViewById<EditText>(R.id.login)
-        val name = view.findViewById<EditText>(R.id.name)
-        val pass = view.findViewById<EditText>(R.id.pass)
-        val button = view.findViewById<Button>(R.id.signUp)
-        val pickPhoto = view.findViewById<Button>(R.id.pickPhoto)
-        val signIn = view.findViewById<TextView>(R.id.signIn)
+        val binding = FragmentSignUpBinding.bind(view)
 
-        signIn.setOnClickListener {
+        binding.signIn.setOnClickListener {
             findNavController().navigate(R.id.fragmentSignIn)
         }
         val pickPhotoLauncher = registerForActivityResult(
@@ -53,16 +49,16 @@ class FragmentSignUp : Fragment(R.layout.fragment_sign_up) {
             photoFile = file
         }
 
-        pickPhoto.setOnClickListener {
+        binding.pickPhoto.setOnClickListener {
             pickPhotoLauncher.launch("image/*")
         }
 
 
-        button.setOnClickListener {
+        binding.signUp.setOnClickListener {
             viewModel.signUp(
-                login = login.text.toString().trim(),
-                name = name.text.toString().trim(),
-                pass = pass.text.toString(),
+                login =  binding.login.text.toString().trim(),
+                name =  binding.name.text.toString().trim(),
+                pass =  binding.pass.text.toString(),
                 file = photoFile
             )
         }
@@ -72,7 +68,7 @@ class FragmentSignUp : Fragment(R.layout.fragment_sign_up) {
         }
 
         viewModel.state.observe(viewLifecycleOwner) { st ->
-            button.isEnabled = !st.loading
+            binding.signUp.isEnabled = !st.loading
             if (st.error) {
                 Toast.makeText(
                     requireContext(),

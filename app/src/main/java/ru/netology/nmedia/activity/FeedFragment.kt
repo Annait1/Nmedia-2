@@ -5,12 +5,10 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
-
 import androidx.navigation.fragment.findNavController
 import androidx.paging.LoadState
 import com.google.android.material.snackbar.Snackbar
@@ -66,11 +64,12 @@ class FeedFragment : Fragment() {
 
             override fun onImage(post: Post) {
                 val fileName = post.attachment?.url ?: return
-                val fullUrl = "http://10.0.2.2:9999/media/$fileName"
 
                 findNavController().navigate(
                     R.id.action_feedFragment_to_imageFragment,
-                    bundleOf("url" to fullUrl)
+                    Bundle().apply {
+                        putString(ImageFragment.ARG_URL, fileName)
+                    }
                 )
             }
         })
@@ -81,12 +80,12 @@ class FeedFragment : Fragment() {
         )
 
 
-        lifecycleScope.launchWhenCreated {
+        viewLifecycleOwner.lifecycleScope.launchWhenCreated {
             viewModel.data.collectLatest {
                 adapter.submitData(it)
             }
         }
-        lifecycleScope.launchWhenCreated {
+        viewLifecycleOwner.lifecycleScope.launchWhenCreated {
             adapter.loadStateFlow.collectLatest {
                 binding.refresh.isRefreshing = it.refresh is LoadState.Loading
 

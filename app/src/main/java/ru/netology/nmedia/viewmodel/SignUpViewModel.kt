@@ -51,7 +51,6 @@ class SignUpViewModel @Inject constructor(
             _success.value = Unit
 
         } catch (e: Exception) {
-            Log.e("SIGN_UP", "registration error", e)
 
             _state.value = SignInState(error = true)
         }

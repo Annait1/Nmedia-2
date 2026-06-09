@@ -46,8 +46,6 @@ class FCMService : FirebaseMessagingService() {
     }
 
     override fun onMessageReceived(message: RemoteMessage) {
-        Log.d("FCM", "onMessageReceived data=${message.data}")
-
             val raw = message.data[content] ?: return
             val push = gson.fromJson(raw, PushMessage::class.java)
             val myId = appAuth.authStateFlow.value.id
@@ -55,7 +53,6 @@ class FCMService : FirebaseMessagingService() {
             val actionValue = message.data[action]
 
             if (actionValue == null || Action.valueOf(actionValue) == Action.LIKE) {
-                Log.d("FCM", "push.recipientId=${push.recipientId}, myId=$myId")
 
                 when (push.recipientId) {
                     null, myId -> {
@@ -70,7 +67,6 @@ class FCMService : FirebaseMessagingService() {
 
 
     override fun onNewToken(token: String) {
-        Log.d("FCM", "onNewToken=$token")
     }
 
     private fun handleLike(content: Like) {

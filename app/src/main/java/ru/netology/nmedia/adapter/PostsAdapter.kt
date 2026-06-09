@@ -1,6 +1,5 @@
 package ru.netology.nmedia.adapter
 
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -9,17 +8,12 @@ import androidx.paging.PagingDataAdapter
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import ru.netology.nmedia.BuildConfig
 import ru.netology.nmedia.R
 import ru.netology.nmedia.databinding.CardPostBinding
 import ru.netology.nmedia.dto.AttachmentType
 import ru.netology.nmedia.dto.FeedItem
 import ru.netology.nmedia.dto.Post
 import ru.netology.nmedia.util.DateFormatter
-
-private fun String.toImageUrl(): String =
-    if (startsWith("http")) this
-    else "${BuildConfig.BASE_URL.removeSuffix("/api/")}/media/$this"
 
 interface OnInteractionListener {
     fun onLike(post: Post) {}
@@ -58,13 +52,6 @@ class PostViewHolder(
     fun bind(post: Post) {
         binding.apply {
 
-
-            Log.d("AVATAR_URL", "author=${post.author}, avatar=${post.authorAvatar}")
-
-
-
-
-
             author.text = post.author
             published.text = DateFormatter.format(post.published)
             content.text = post.content
@@ -73,13 +60,8 @@ class PostViewHolder(
 
             if (post.authorAvatar != null) {
 
-
-                Log.d("AVATAR_URL", post.authorAvatar.toImageUrl())
-
-
-
                 Glide.with(avatar)
-                    .load(post.authorAvatar.toImageUrl())
+                    .load(post.authorAvatar)
                     .placeholder(R.drawable.ic_person_24)
                     .error(R.drawable.ic_person_24)
                     .timeout(10_000)
@@ -88,20 +70,10 @@ class PostViewHolder(
             } else {
                 avatar.setImageResource(R.drawable.ic_person_24)
             }
-
-
-            Log.d("POST_DEBUG", "attachment = ${post.attachment}")
-
-
-
             if (post.attachment != null && post.attachment.type == AttachmentType.IMAGE) {
                 attachmentImage.visibility = View.VISIBLE
 
-                val url = post.attachment.url.toImageUrl()
-
-
-                Log.d("IMAGE_URL", url)
-
+                val url = post.attachment.url
 
                 Glide.with(attachmentImage)
                     .load(url)

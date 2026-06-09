@@ -61,6 +61,10 @@
     <string name="signup_user_exists">Пользователь с таким логином уже зарегистрирован</string>
     <string name="users_load_error">Не удалось загрузить пользователей</string>
 
+    <string name="event_empty_content">Введите текст события</string>
+    <string name="event_empty_date">Выберите дату</string>
+    <string name="event_save_error">Не удалось создать событие</string>
+
     <plurals name="new_posts">
         <item quantity="one">Показать %d новый пост</item>
         <item quantity="few">Показать %d новых поста</item>

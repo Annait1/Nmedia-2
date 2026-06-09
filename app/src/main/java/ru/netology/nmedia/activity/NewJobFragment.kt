@@ -1,20 +1,20 @@
 package ru.netology.nmedia.activity
 
+import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
 import android.widget.EditText
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 import ru.netology.nmedia.R
 import ru.netology.nmedia.api.JobApiService
+import ru.netology.nmedia.databinding.FragmentNewJobBinding
 import ru.netology.nmedia.model.Job
-import android.app.DatePickerDialog
 import java.util.Calendar
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class NewJobFragment : Fragment(R.layout.fragment_new_job) {
@@ -23,32 +23,27 @@ class NewJobFragment : Fragment(R.layout.fragment_new_job) {
     lateinit var jobApiService: JobApiService
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val company = view.findViewById<EditText>(R.id.company)
-        val position = view.findViewById<EditText>(R.id.position)
-        val link = view.findViewById<EditText>(R.id.link)
-        val start = view.findViewById<EditText>(R.id.start)
-        val finish = view.findViewById<EditText>(R.id.finish)
-        start.setOnClickListener {
-            showDatePicker(start)
+        val binding = FragmentNewJobBinding.bind(view)
+        binding.start.setOnClickListener {
+            showDatePicker(binding.start)
         }
 
-        finish.setOnClickListener {
-            showDatePicker(finish)
+        binding.finish.setOnClickListener {
+            showDatePicker(binding.finish)
         }
-        val save = view.findViewById<Button>(R.id.save)
 
-        save.setOnClickListener {
+        binding.save.setOnClickListener {
             viewLifecycleOwner.lifecycleScope.launch {
                 jobApiService.saveMyJob(
                     Job(
                         id = 0,
-                        name = company.text.toString(),
-                        position = position.text.toString(),
-                        start = "${start.text}T00:00:00.000Z",
-                        finish = finish.text.toString().takeIf { it.isNotBlank() }
+                        name = binding.company.text.toString(),
+                        position = binding.position.text.toString(),
+                        start = "${binding.start.text}T00:00:00.000Z",
+                        finish = binding.finish.text.toString().takeIf { it.isNotBlank() }
 
                             ?.let { "${it}T00:00:00.000Z" },
-                        link = link.text.toString().takeIf { it.isNotBlank() }
+                        link = binding.link.text.toString().takeIf { it.isNotBlank() }
                     )
                 )
 

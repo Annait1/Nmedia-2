@@ -10,6 +10,10 @@ import ru.netology.nmedia.databinding.FragmentImageBinding
 
 class ImageFragment : Fragment() {
 
+    companion object {
+        const val ARG_URL = "ARG_URL"
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -17,7 +21,7 @@ class ImageFragment : Fragment() {
     ): View {
         val binding = FragmentImageBinding.inflate(inflater, container, false)
 
-        val url = requireArguments().getString("url") ?: ""
+        val url = requireArguments().getString(ARG_URL) ?: ""
 
         Glide.with(binding.image)
             .load(url)

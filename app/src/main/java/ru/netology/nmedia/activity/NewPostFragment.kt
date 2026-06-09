@@ -30,7 +30,7 @@ class NewPostFragment : Fragment() {
 
     companion object {
         var Bundle.textArg: String? by StringArg
-        private const val MAX_SIXE_PX = 2048
+        private const val MAX_SIZE_PX = 2048
     }
 
     private val viewModel: PostViewModel by activityViewModels()
@@ -114,7 +114,7 @@ class NewPostFragment : Fragment() {
             ImagePicker.with(this)
                 .cameraOnly()
                 .crop()
-                .maxResultSize(width = MAX_SIXE_PX, height = MAX_SIXE_PX)
+                .maxResultSize(width = MAX_SIZE_PX, height = MAX_SIZE_PX)
                 .createIntent(imagePickerLauncher::launch)
         }
 
@@ -122,7 +122,7 @@ class NewPostFragment : Fragment() {
             ImagePicker.with(this)
                 .galleryOnly()
                 .crop()
-                .maxResultSize(width = MAX_SIXE_PX, height = MAX_SIXE_PX)
+                .maxResultSize(width = MAX_SIZE_PX, height = MAX_SIZE_PX)
                 .createIntent(imagePickerLauncher::launch)
         }
 

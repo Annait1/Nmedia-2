@@ -52,7 +52,6 @@ class UserAdapter(
                 binding.avatar.setImageResource(R.drawable.ic_person_24)
             }
             binding.container.setOnClickListener {
-                Log.d("USER_CLICK", "clicked ${user.id}")
                 onClick(user)
             }
         }

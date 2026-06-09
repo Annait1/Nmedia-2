@@ -18,51 +18,54 @@ import ru.netology.nmedia.model.Event
 import java.util.Calendar
 import javax.inject.Inject
 import ru.netology.nmedia.R
+import ru.netology.nmedia.databinding.FragmentNewEventBinding
 import ru.netology.nmedia.dto.EventRequest
 
 @AndroidEntryPoint
 class NewEventFragment : Fragment(R.layout.fragment_new_event) {
-
+    companion object {
+        const val ARG_ID = "ARG_ID"
+        const val ARG_CONTENT = "ARG_CONTENT"
+        const val ARG_DATETIME = "ARG_DATETIME"
+        const val ARG_TYPE = "ARG_TYPE"
+    }
     @Inject
     lateinit var eventApiService: EventApiService
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        val content = view.findViewById<EditText>(R.id.content)
-        val online = view.findViewById<RadioButton>(R.id.online)
-        val date = view.findViewById<EditText>(R.id.date)
-        val save = view.findViewById<Button>(R.id.save)
-        val eventId = arguments?.getLong("id") ?: 0L
-        val eventContent = arguments?.getString("content")
-        val eventDatetime = arguments?.getString("datetime")
-        val eventType = arguments?.getString("type")
+        val binding = FragmentNewEventBinding.bind(view)
+        val eventId = arguments?.getLong(ARG_ID) ?: 0L
+        val eventContent = arguments?.getString(ARG_CONTENT)
+        val eventDatetime = arguments?.getString(ARG_DATETIME)
+        val eventType = arguments?.getString(ARG_TYPE)
 
-        content.setText(eventContent.orEmpty())
+        binding.content.setText(eventContent.orEmpty())
 
         if (eventDatetime != null) {
-            date.setText(eventDatetime.substringBefore("T"))
+            binding.date.setText(eventDatetime.substringBefore("T"))
         }
 
-        online.isChecked = eventType != "OFFLINE"
+        binding.online.isChecked = eventType != "OFFLINE"
 
-        date.setOnClickListener {
-            showDatePicker(date)
+        binding.date.setOnClickListener {
+            showDatePicker(binding.date)
         }
 
-        save.setOnClickListener {
+        binding.save.setOnClickListener {
 
-            if (content.text.isNullOrBlank()) {
+            if (binding.content.text.isNullOrBlank()) {
                 Toast.makeText(
                     requireContext(),
-                    "Введите текст события",
+                    getString(R.string.event_empty_content),
                     Toast.LENGTH_SHORT
                 ).show()
                 return@setOnClickListener
             }
 
-            if (date.text.isNullOrBlank()) {
+            if (binding.date.text.isNullOrBlank()) {
                 Toast.makeText(
                     requireContext(),
-                    "Выберите дату",
+                    getString(R.string.event_empty_date),
                     Toast.LENGTH_SHORT
                 ).show()
                 return@setOnClickListener
@@ -73,20 +76,18 @@ class NewEventFragment : Fragment(R.layout.fragment_new_event) {
                     eventApiService.save(
                         EventRequest(
                             id = eventId,
-                            content = content.text.toString(),
-                            datetime = "${date.text}T00:00:00.000Z",
-                            type = if (online.isChecked) "ONLINE" else "OFFLINE",
+                            content = binding.content.text.toString(),
+                            datetime = "${binding.date.text}T00:00:00.000Z",
+                            type = if (binding.online.isChecked) "ONLINE" else "OFFLINE",
                         )
                     )
 
                     findNavController().popBackStack()
 
                 } catch (e: Exception) {
-                    Log.e("NEW_EVENT", "create event error", e)
-
                     Toast.makeText(
                         requireContext(),
-                        "Не удалось создать событие",
+                        getString(R.string.event_save_error),
                         Toast.LENGTH_SHORT
                     ).show()
                 }

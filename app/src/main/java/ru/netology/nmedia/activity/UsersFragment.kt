@@ -1,7 +1,5 @@
 package ru.netology.nmedia.activity
-
 import android.os.Bundle
-import android.util.Log
 import android.view.View
 import android.widget.Toast
 import androidx.fragment.app.Fragment
@@ -13,7 +11,6 @@ import ru.netology.nmedia.adapter.UserAdapter
 import ru.netology.nmedia.api.UserApiService
 import ru.netology.nmedia.databinding.FragmentUsersBinding
 import javax.inject.Inject
-import androidx.core.os.bundleOf
 import androidx.navigation.fragment.findNavController
 @AndroidEntryPoint
 class UsersFragment : Fragment(R.layout.fragment_users) {
@@ -32,12 +29,9 @@ class UsersFragment : Fragment(R.layout.fragment_users) {
                 binding.list.adapter = UserAdapter(users) { user ->
                     findNavController().navigate(
                         R.id.action_usersFragment_to_userProfileFragment,
-                        bundleOf(
-                            "id" to user.id,
-                            "login" to user.login,
-                            "name" to user.name,
-                            "avatar" to user.avatar
-                        )
+                        Bundle().apply {
+                            putLong(UserProfileFragment.ARG_ID, user.id)
+                        }
                     )
                 }
             } catch (e: Exception) {

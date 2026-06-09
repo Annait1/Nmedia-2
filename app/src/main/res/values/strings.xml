@@ -60,6 +60,10 @@
     <string name="signup_user_exists">A user with this login already exists</string>
     <string name="users_load_error">Failed to load users</string>
 
+    <string name="event_empty_content">Enter event text</string>
+    <string name="event_empty_date">Select a date</string>
+    <string name="event_save_error">Failed to create event</string>
+
     <plurals name="new_posts">
         <item quantity="one">Show %d new post</item>
         <item quantity="other">Show %d new posts</item>

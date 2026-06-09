@@ -55,22 +55,20 @@ class PostRepositoryImpl @Inject constructor(
         id: Long,
         likedByMe: Boolean
     ): Post {
-        Log.d("POST_LIKE", "click id=$id likedByMe=$likedByMe")
-        /*postDao.likeById(id)*/
         try {
             val response = if (!likedByMe) {
                 apiService.likeById(id)
             } else {
                 apiService.dislikeById(id)
             }
-            Log.d("POST_LIKE", "code=${response.code()} message=${response.message()}")
+
             if (!response.isSuccessful) {
                 throw ApiError(response.code(), response.message())
             }
 
             val body = response.body()
                 ?: throw ApiError(response.code(), "Response body is empty")
-            Log.d("POST_LIKE", "body likedByMe=${body.likedByMe}, likes=${body.likeOwnerIds.size}")
+
             postDao.insert(PostEntity.fromDto(body))
 
             return body
